@@ -1,6 +1,6 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-configuration
 name: eufy-sdk bridge (HDD fix)
-version: "0.9.0-hdd2"
+version: "0.9.0-hdd3"
 slug: eufy_sdk_bridge_hdd
 description: Runs the ha-eufy-sdk bridge (WS control + HTTP video + go2rtc) for the eufy-sdk HACS integration.
 url: "https://github.com/pcmaster4u/ha-eufy-sdk-bridge/tree/fix/storage-path-from-row"
@@ -21,12 +21,11 @@ ingress_port: 3000
 panel_icon: mdi:cctv
 # Publish only the ports the Home Assistant integration consumes: bridge control and RTSP.
 ports:
-  # Bridge WS + HTTP control. Published so the eufy-sdk HACS integration can reach it directly
-  # (ingress is an HA-frontend-authenticated proxy the raw-WS client can't traverse). Point the
-  # integration at homeassistant.local:3000 (or the HA host IP). Change the host port in the add-on's
-  # Network panel if 3000 is already used.
-  3000/tcp: 3000
-  8554/tcp: 8554
+  # Host ports as the original app is mapped on this Home Assistant (3010 and 8564; a separate go2rtc
+  # holds 8554), so the eufy-sdk integration and Frigate keep their addresses. Change them in the
+  # app's Network panel if the original's mapping differs.
+  3000/tcp: 3010
+  8554/tcp: 8564
 ports_description:
   3000/tcp: Bridge WS + HTTP control (point the eufy-sdk integration here)
   8554/tcp: RTSP
