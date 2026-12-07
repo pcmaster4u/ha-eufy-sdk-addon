@@ -5,7 +5,7 @@
 # Replaced:
 #   SDK    dist/index.js(.map)        built from pcmaster4u/eufy-sdk@f8ee827c (v0.6.0 + the fix)
 #   bridge src/recordings.mjs,
-#          src/recording-archive.mjs  from pcmaster4u/ha-eufy-sdk-bridge@be117cd (0.8.0 + the fix)
+#          src/recording-archive.mjs  from pcmaster4u/ha-eufy-sdk-bridge@3cc1e70 (0.8.0 + the fix)
 # The build stops if the base files are not the ones the fix was made against.
 FROM ghcr.io/mega-yfue/addon-eufy-sdk-bridge:0.9.0@sha256:fab9c848476cf19a5c5c2f0207b2b430533d0fc9abe0b86ee3d8265705a517f2
 
@@ -23,8 +23,8 @@ COPY licenses/ /usr/share/licenses/eufy-hdd-fix/
 
 RUN printf '%s  %s\n' \
       5500b2077141252d1065560731cf8991c89043e94018b6b675175a33464601cf "${SDK_DIR}/dist/index.js" \
-      e439aee15adc49b6ac06d41b149e8ee3c2802a096b18507ab40d65c9245562ad /app/src/recordings.mjs \
-      8cb4b2a6c1f901dc2477e8b453a880b6013ebbe5a67f6d8f74585ae68e9f3f68 /app/src/recording-archive.mjs \
+      9769bfe2e6a1c501e60e908675ec320009393245efdd19b8a1303dd28290ec2c /app/src/recordings.mjs \
+      fb5b0378d071d8719c9da1eb61421498c9fa2d8c7b35ab50dd501cac527844f6 /app/src/recording-archive.mjs \
     | sha256sum -c - \
  && cd /app \
  && node --input-type=module -e "import('@mega-yfue/eufy-sdk').then(() => import('./src/recordings.mjs')).then(() => import('./src/recording-archive.mjs')).then(() => console.log('patched modules load'))"
