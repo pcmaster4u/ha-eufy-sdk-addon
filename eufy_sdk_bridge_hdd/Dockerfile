@@ -7,7 +7,7 @@
 #   SDK    dist/index.js(.map)        built from pcmaster4u/eufy-sdk@f8ee827c (v0.6.0 + the fix)
 #   bridge src/recordings.mjs,
 #          src/recording-archive.mjs,
-#          src/http-routes.mjs        from pcmaster4u/ha-eufy-sdk-bridge@487bf62 (0.8.0 + the fix)
+#          src/http-routes.mjs        from pcmaster4u/ha-eufy-sdk-bridge@2a2ca47 (0.8.0 + the fix)
 # Added:
 #   bridge src/recording-history.mjs  from the same commit
 # The build stops if the base files are not the ones the fix was made against.
@@ -30,10 +30,10 @@ COPY licenses/ /usr/share/licenses/eufy-hdd-fix/
 
 RUN printf '%s  %s\n' \
       5500b2077141252d1065560731cf8991c89043e94018b6b675175a33464601cf "${SDK_DIR}/dist/index.js" \
-      f7a78adf333b01a669cb5c04ece566e75fcb37b01ec7f355067ab5bfa2faf8b5 /app/src/recordings.mjs \
+      1d1aa43f8be5f38ef5a9c4480f7e9eff06a9f48feb29d9fcc670a11f0535387e /app/src/recordings.mjs \
       602c3ee84621e74371baf6f2f8fe9538571381d41ce555091e86c8e4d3ded584 /app/src/recording-archive.mjs \
-      e20b37a7117500ee692a6ded04bed4aa78a7f9b79f4dd2d338a06144ed6d8ca1 /app/src/recording-history.mjs \
-      8f1ce6919c5ab5504c390a89d1fc6da69dc0ced9e9b2007a491c870c2747cff2 /app/src/http-routes.mjs \
+      5fb07cdd07bd6b1a6ef7fc5bc4cb0a102e9aed5b172943cffa7c1b76628c16f4 /app/src/recording-history.mjs \
+      d3feb0252783b18871dede2eaf075cbf27ad8bcbdeb531d86e54d05a536f79d5 /app/src/http-routes.mjs \
     | sha256sum -c - \
  && cd /app \
  && node --input-type=module -e "import('@mega-yfue/eufy-sdk').then(() => import('./src/recordings.mjs')).then(() => import('./src/recording-archive.mjs')).then(() => import('./src/http-routes.mjs')).then(() => console.log('patched modules load'))"
