@@ -51,5 +51,9 @@ jobs:
             const ok = rec.recordingOf({ device_sn: 'CAM1', storage_path: p, frame_num: 10 })?.storagePath === p;
             const forged = rec.recordingOf({ device_sn: 'CAM1', storage_path: '/zx/hdd_data1/Camera02/202601/../x/20260101120000.zxvideo', frame_num: 10 });
             if (!ok || forged?.storagePath) throw new Error('bridge path handling wrong');
+            const hist = await import('/app/src/recording-history.mjs');
+            if (hist.parseDay('2026-11-20') !== '20261120' || hist.parseDay('2026-02-30')) throw new Error('history module wrong');
+            const routes = (await import('node:fs')).readFileSync('/app/src/http-routes.mjs', 'utf8');
+            if (!routes.includes('searchParams.get(') || !routes.includes('listRecordings?.(sn, { day })')) throw new Error('route without ?day=');
             console.log('ok: SDK exports', Object.keys(sdk).length, 'names; bridge keeps drive paths only');
           "
